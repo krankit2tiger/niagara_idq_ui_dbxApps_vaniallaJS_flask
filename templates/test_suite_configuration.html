@@ -1,0 +1,315 @@
+{% extends "base.html" %}
+{% block title %}Test Suite Configuration{% endblock %}
+
+{% block content %}
+<div id="page-loader" class="page-loader-overlay">
+    <div class="loader"></div>
+    <span class="page-loader-text"></span>
+</div>
+
+<div class="container-fluid px-0">
+    <section class="content-header">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <div>
+                <h2>Create Test Suite</h2>
+            </div>
+            <div>
+                <ol class="breadcrumb float-sm-end">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item active">Test Suite Configuration</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <section class="content px-3 py-2">
+        <!-- Modernized 3-Step Indicator -->
+        <div class="d-flex justify-content-between align-items-center mb-3 mt-1">
+            <div class="d-flex justify-content-center align-items-center flex-grow-1" id="stepIndicatorContainer">
+                <!-- Step 1: Configure Rules -->
+                <div class="d-flex align-items-center">
+                    <div id="step1-indicator" class="step-indicator d-flex align-items-center justify-content-center me-2" data-step-target="1">
+                        <i id="step1-edit" class="fas fa-pencil-alt d-none"></i>
+                        <span id="step1-number">1</span>
+                        <i id="step1-tick" class="fas fa-check d-none"></i>
+                    </div>
+                    <div id="step1-label" class="step-label me-2">Configure Rules</div>
+                </div>
+                <div class="step-line mx-2"></div>
+                <!-- Step 2: Review -->
+                <div class="d-flex align-items-center">
+                    <div id="step2-indicator" class="step-indicator d-flex align-items-center justify-content-center me-2" data-step-target="2">
+                        <i id="step2-edit" class="fas fa-pencil-alt d-none"></i>
+                        <span id="step2-number">2</span>
+                        <i id="step2-tick" class="fas fa-check d-none"></i>
+                    </div>
+                    <div id="step2-label" class="step-label me-2">Review</div>
+                </div>
+                <div class="step-line mx-2"></div>
+                <!-- Step 3: Schedule -->
+                <div class="d-flex align-items-center">
+                    <div id="step3-indicator" class="step-indicator d-flex align-items-center justify-content-center me-2" data-step-target="3">
+                        <i id="step3-edit" class="fas fa-pencil-alt d-none"></i>
+                        <span id="step3-number">3</span>
+                        <i id="step3-tick" class="fas fa-check d-none"></i>
+                    </div>
+                    <div id="step3-label" class="step-label me-2">Schedule</div>
+                </div>
+            </div>
+            <div id="summary-icon-container">
+                <button id="summary-icon-trigger" class="btn btn-outline-secondary">
+                    <i class="fas fa-clipboard-list"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="stepper">
+            <!-- Step 1: Combined Definition and Rule Selection -->
+            <div class="step" id="step1-content" data-step="1">
+                <div class="card card-body shadow-sm">
+                    <div class="row">
+                        <div class="col-md-6">
+                             <h3 class="card-title text-dark mb-3">Define and Select Rules</h3>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="groupBy">Define Test Suite by:</label>
+                                <div class="custom-select-wrapper" id="group-by-select-wrapper">
+                                    <div class="custom-select-trigger">
+                                        <span>-- Select Grouping Method --</span>
+                                        <div class="arrow"></div>
+                                    </div>
+                                    <div class="custom-options">
+                                        <span class="custom-option selected" data-value="">-- Select Grouping Method --</span>
+                                        <span class="custom-option" data-value="schema">Schema</span>
+                                        <span class="custom-option" data-value="dq">Data Quality Dimensions</span>
+                                    </div>
+                                    <input type="hidden" id="groupBy" value="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div id="dynamicDropdownContainer" class="mb-3 mt-3"></div>
+
+                    <div id="testSuiteScheduleTableContainer"></div>
+
+                    <div id="tableContainer" class="d-none">
+                         <div class="row mb-3 align-items-center">
+                            <div class="col-md-8">
+                                <input type="text" id="ruleSearchInput" class="form-control" placeholder="Search by schema, table, rule, column...">
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-check form-switch float-end">
+                                    <input class="form-check-input" type="checkbox" id="showSelectedOnly" role="switch">
+                                    <label class="form-check-label" for="showSelectedOnly">Show Selected Only (<span id="selected-rules-count">0</span>)</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive rules-table-container">
+                            <table class="table table-hover table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th style="width: 2%;">Select</th>
+                                        <th style="width: 10%;">Catalog</th>
+                                        <th style="width: 10%;">Schema</th>
+                                        <th style="width: 20%;">Table / DQ Dimension</th>
+                                        <th style="width: 10%;">Column</th>
+                                        <th style="width: 15%;">Rules</th>
+                                        <th style="width: 33%;">Parameters</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dqBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-4">
+                        <button id="nextBtn2" class="btn btn-primary">Next <i class="fas fa-arrow-right ms-1"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Review -->
+            <div class="step d-none" id="step2-content" data-step="2">
+                 <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h3 class="card-title text-dark mb-3">Review and Confirm</h3>
+                        <div id="summaryContainer" class="mt-4">
+                            <div id="scrollableSummaryArea">
+                                <div id="summaryContent"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-light">
+                        <div class="d-flex justify-content-between">
+                            <button id="backBtn3" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i> Back</button>
+                            <button id="nextBtn3" class="btn btn-primary">Next <i class="fas fa-arrow-right ms-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Schedule Execution -->
+            <div class="step d-none" id="step3-content" data-step="3">
+                <div class="card card-body shadow-sm">
+                    <h3 class="card-title text-dark mb-4">Schedule Execution</h3>
+                    
+                    <div class="mb-4">
+                        <label for="finalSuiteName" class="form-label">Test Suite Name</label>
+                        <input type="text" id="finalSuiteName" class="form-control" placeholder="Enter a unique test suite name">
+                        <div id="suiteNameError" class="text-danger mt-1 d-none">Test suite name already exists.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label d-block">Execution Type</label>
+                        <div class="form-check form-check-inline">
+                            <input id="executeNow" name="executionType" type="radio" checked class="form-check-input">
+                            <label for="executeNow" class="form-check-label">Execute Now</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input id="executeLater" name="executionType" type="radio" class="form-check-input">
+                            <label for="executeLater" class="form-check-label">Schedule for Later</label>
+                        </div>
+                    </div>
+
+                    <div id="scheduleOptions" class="d-none">
+                        <!-- Recurrence Pattern and Interval -->
+                        <div class="row g-3 align-items-center mb-3">
+                            <div class="col-md-5 col-lg-4">
+                                <label for="recurrence" class="form-label">Recurrence</label>
+                                <div class="input-group">
+                                    <span id="recurrenceIcon" class="input-group-text"></span>
+                                    <select id="recurrence" class="form-select">
+                                        <option value="once">Run Once</option>
+                                        <option value="minutes">Minutes</option>
+                                        <option value="hours">Hours</option>
+                                        <option value="days">Days</option>
+                                        <option value="weeks">Weeks</option>
+                                        <option value="months">Months</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="intervalOptions" class="col-md-7 col-lg-8 d-none">
+                                <label for="intervalValue" class="form-label">Run every</label>
+                                <div class="input-group" style="max-width: 200px;">
+                                    <input type="number" id="intervalValue" min="1" value="1" class="form-control">
+                                    <span class="input-group-text" id="intervalUnit">minutes</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Start, End, and At Time -->
+                        <div class="row g-3 align-items-end mb-3">
+                            <div class="col-md-6 col-lg-4">
+                                <label for="startTime" class="form-label">Start Time</label>
+                                <input type="datetime-local" id="startTime" class="form-control">
+                                <div id="startTimeError" class="text-danger mt-1 d-none"></div>
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                                <label for="endTime" class="form-label">End On (Optional)</label>
+                                <input type="datetime-local" id="endTime" class="form-control">
+                                <div id="endTimeError" class="text-danger mt-1 d-none"></div>
+                            </div>
+                            <div id="timeSelection" class="col-lg-4 d-none">
+                                <label for="executionHours" class="form-label">At Time</label>
+                                <div class="input-group">
+                                    <select id="executionHours" class="form-select">
+                                        <script>for (let i = 0; i < 24; i++) { document.write(`<option value="${i}">${i.toString().padStart(2, '0')}</option>`); }</script>
+                                    </select>
+                                    <span class="input-group-text">:</span>
+                                    <select id="executionMinutes" class="form-select">
+                                        <script>for (let i = 0; i < 60; i+=5) { document.write(`<option value="${i}">${i.toString().padStart(2, '0')}</option>`); }</script>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Day Selectors -->
+                        <div id="weeklyOptions" class="d-none mb-3">
+                            <label class="form-label d-block">Run on these days</label>
+                            <div class="btn-group" role="group">
+                                <script>
+                                    const days = [{val: 'sun', lbl: 'S'}, {val: 'mon', lbl: 'M'}, {val: 'tue', lbl: 'T'}, {val: 'wed', lbl: 'W'}, {val: 'thu', lbl: 'T'}, {val: 'fri', lbl: 'F'}, {val: 'sat', lbl: 'S'}];
+                                    days.forEach(day => {
+                                        document.write(`<input type="checkbox" class="btn-check" id="day-${day.val}" autocomplete="off"><label class="btn btn-outline-primary" for="day-${day.val}">${day.lbl}</label>`);
+                                    });
+                                </script>
+                            </div>
+                        </div>
+                        
+                        <div id="monthlyOptions" class="d-none mb-3">
+                            <label class="form-label">Select day(s) of the month to execute</label>
+                            <div class="month-grid">
+                               <script>
+                                   for (let i = 1; i <= 31; i++) { document.write(`<div class="form-check"><input type="checkbox" value="${i}" class="form-check-input" id="month-day-${i}"><label class="form-check-label" for="month-day-${i}">${i}</label></div>`); }
+                                   document.write(`<div class="form-check"><input type="checkbox" value="L" class="form-check-input" id="month-day-last"><label class="form-check-label" for="month-day-last">L</label></div>`);
+                                </script>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4 border-top pt-3">
+                        <button id="backBtn4" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i> Back</button>
+                        <button id="submitBtn" class="btn btn-primary"><i class="fas fa-check me-1"></i> Create Test Suite</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Offcanvas Live Summary -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="liveSummaryOffcanvas" aria-labelledby="liveSummaryOffcanvasLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="liveSummaryOffcanvasLabel"><i class="fas fa-clipboard-list me-2 text-primary"></i>Live Summary</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+     <div class="mb-3">
+        <label class="form-label fw-bold">Test Suite Name</label>
+        <p class="text-muted" id="summarySuiteName"><em>Not set</em></p>
+    </div>
+    <div class="mb-3">
+        <label class="form-label fw-bold">Rules Selected</label>
+        <div id="summaryRuleCountContainer">
+            <p class="text-muted" id="summaryRuleCount">0</p>
+        </div>
+        <div class="collapse" id="liveSummaryRulesList">
+            </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label fw-bold">Schedule</label>
+        <div class="text-muted small" id="summarySchedule">
+            <em>Not set</em>
+        </div>
+    </div>
+    <hr>
+    <button id="clearAllBtn" class="btn btn-sm btn-outline-danger w-100"><i class="fas fa-trash-alt me-2"></i>Clear All Selections</button>
+  </div>
+</div>
+
+<!-- Custom Modal for Alerts -->
+<div class="modal fade" id="customAlertModal" tabindex="-1" aria-labelledby="customAlertModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="customAlertModalLabel">Notification</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="customAlertModalBody">
+        ...
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="../static/js/test_suite_configuration.js"></script>
+    <link rel="stylesheet" href="../static/css/test_suite_configuration.css">
+{% endblock %}

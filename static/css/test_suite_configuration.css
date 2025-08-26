@@ -1,0 +1,445 @@
+/* Styles specific to the Test Suite Configuration page */
+.rules-table-container {
+    max-height: 450px; /* Sets a maximum height for the rules table container */
+    overflow-y: auto;  /* Adds a vertical scrollbar when content exceeds the max-height */
+    position: relative; /* Establishes a positioning context for sticky elements */
+}
+
+.rules-table-container thead th {
+    position: sticky; /* Makes the table header stick to the top of the container during scroll */
+    top: 0;           /* Aligns the sticky header to the top */
+    z-index: 10;      /* Ensures the header stays above the scrolling table body */
+    background-color: #f8f9fa; /* Ensures header has a solid background to prevent content from showing through */
+}
+
+/* Adds alternating row colors for better readability in the rules list */
+#dqBody tr.level-3:nth-child(even) {
+    background-color: rgba(0, 0, 0, 0.02); /* A very light grey for even rows */
+}
+
+/* Adds a hover effect for all rule rows */
+#dqBody tr.level-3:hover {
+    background-color: rgba(0, 0, 0, 0.075); /* A slightly darker hover color */
+}
+
+/* Style for group header rows in the rules table */
+#dqBody tr.level-1, #dqBody tr.level-2 {
+    background-color: #e9ecef; /* A light grey to distinguish group headers */
+}
+
+#dqBody tr.level-1:hover, #dqBody tr.level-2:hover {
+    background-color: #dde2e6; /* A slightly darker hover for group headers */
+}
+
+
+/* Styles for the scrollable summary section on Step 2 */
+#scrollableSummaryArea {
+    max-height: 300px; /* Increased height for better viewing */
+    overflow-y: auto;  /* Enable vertical scrolling */
+    scroll-behavior: smooth; /* Ensure smooth scrolling */
+    padding: 0.5rem; 
+    border: 1px solid #dee2e6;
+    border-radius: .25rem;
+}
+
+/* Webkit-based browser scrollbar styling */
+#scrollableSummaryArea::-webkit-scrollbar {
+    width: 8px; /* Width of the scrollbar */
+}
+
+#scrollableSummaryArea::-webkit-scrollbar-track {
+    background: #e9ecef; /* A light grey track that matches the theme */
+    border-radius: 10px;
+}
+
+#scrollableSummaryArea::-webkit-scrollbar-thumb {
+    background-color: #006098; /* Use theme color for the thumb */
+    border-radius: 10px;
+    border: 2px solid #e9ecef; /* Creates padding around thumb */
+}
+
+#scrollableSummaryArea::-webkit-scrollbar-thumb:hover {
+    background-color: #f38b00; /* Use theme accent color on hover */
+}
+
+/* Firefox scrollbar styling */
+#scrollableSummaryArea {
+    scrollbar-width: thin;
+    scrollbar-color: #006098 #e9ecef;
+}
+
+/* Style for the step indicator hover */
+.step-indicator.clickable {
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.step-indicator.clickable:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+/* Style for the offcanvas panel */
+.offcanvas {
+    background-color: #fdfdff;
+    border-left: 1px solid #dee2e6;
+}
+.offcanvas-header {
+    border-bottom: 1px solid #dee2e6;
+}
+
+#summary-icon-trigger.pinned {
+    background-color: var(--theme-primary-blue);
+    color: white;
+    border-color: var(--theme-primary-blue);
+}
+
+/* --- NEW: Calendar-style grid for monthly day selection --- */
+#monthlyOptions .month-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr); /* Creates a 7-column grid */
+    gap: 0.5rem;
+    max-width: 350px; /* Constrains the width for a cleaner look */
+    margin-top: 0.5rem;
+}
+
+#monthlyOptions .form-check {
+    padding-left: 0; /* Remove default padding */
+    display: flex;
+    justify-content: center;
+}
+
+#monthlyOptions .form-check-input {
+    display: none; /* Hide the default checkbox */
+}
+
+#monthlyOptions .form-check-label {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #dee2e6;
+    border-radius: 50%; /* Makes the selector circular */
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+#monthlyOptions .form-check-label:hover {
+    background-color: #f8f9fa; /* Light hover effect */
+}
+
+/* Style for the selected day */
+#monthlyOptions .form-check-input:checked + .form-check-label {
+    background-color: var(--theme-primary-blue);
+    color: white;
+    border-color: var(--theme-primary-blue);
+}
+
+/* --- Custom Searchable Select --- */
+.custom-select-wrapper {
+    position: relative;
+    user-select: none;
+    width: 100%;
+}
+
+.custom-select-trigger {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #212529;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ced4da;
+    border-radius: .25rem;
+    cursor: pointer;
+    transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+}
+
+.custom-options {
+    position: absolute;
+    display: none;
+    top: 100%;
+    left: 0;
+    right: 0;
+    border: 1px solid #ced4da;
+    border-top: 0;
+    background: #fff;
+    z-index: 1000;
+    border-radius: 0 0 .25rem .25rem;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.custom-select-wrapper.open .custom-options {
+    display: block;
+}
+
+.custom-select-search {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: none;
+    border-bottom: 1px solid #ced4da;
+    outline: none;
+}
+
+.custom-option {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+    transition: background-color .15s ease-in-out;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.custom-option:hover {
+    background-color: #e9ecef;
+}
+
+.custom-option.selected {
+    background-color: var(--theme-primary-blue);
+    color: white;
+}
+
+.custom-option.hidden {
+    display: none;
+}
+
+.arrow {
+    position: relative;
+    height: 10px;
+    width: 10px;
+    margin-left: 10px;
+}
+
+.arrow::before, .arrow::after {
+    content: '';
+    position: absolute;
+    bottom: 0px;
+    width: 0.15rem;
+    height: 100%;
+    background-color: #333;
+    transition: all 0.2s;
+}
+
+.arrow::before {
+    left: -3px;
+    transform: rotate(-45deg);
+}
+
+.arrow::after {
+    left: 3px;
+    transform: rotate(45deg);
+}
+
+.custom-select-wrapper.open .arrow::before {
+    left: -3px;
+    transform: rotate(45deg);
+}
+
+.custom-select-wrapper.open .arrow::after {
+    left: 3px;
+    transform: rotate(-45deg);
+}
+
+/* --- UPDATED: Styles for expand/collapse icons in the rules table --- */
+tr.pointer > td:first-child {
+    position: relative;
+    /* Increase padding to make space for both the icon and the checkbox */
+    padding-left: 2.75rem !important;
+}
+
+tr.pointer > td:first-child::before,
+tr.pointer > td:first-child::after {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    background-color: var(--theme-primary-blue);
+    transition: all 0.2s ease-in-out;
+}
+
+/* Horizontal bar */
+tr.pointer > td:first-child::before {
+    width: 12px;
+    height: 2px;
+    margin-left: -6px; /* center horizontally */
+    margin-top: -1px; /* center vertically */
+}
+
+/* Vertical bar */
+tr.pointer > td:first-child::after {
+    width: 2px;
+    height: 12px;
+    margin-left: -1px; /* center horizontally */
+    margin-top: -6px; /* center vertically */
+}
+
+tr.pointer.expanded > td:first-child::after {
+    transform: rotate(90deg);
+}
+
+tr.pointer:hover > td:first-child::before,
+tr.pointer:hover > td:first-child::after {
+    background-color: var(--theme-accent-orange);
+}
+
+.btn-check:checked + .btn-outline-primary {
+    background-color: var(--theme-primary-blue);
+    border-color: var(--theme-primary-blue);
+    color: #fff;
+}
+
+/* Custom Radio Button Color */
+.form-check-input:checked {
+    background-color: var(--theme-primary-blue);
+    border-color: var(--theme-primary-blue);
+}
+
+.form-check-input:focus {
+    border-color: var(--theme-primary-blue);
+    box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+}
+
+/* --- NEW: Styles for the nested summary view in Step 2 --- */
+.summary-item .summary-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background-color: #f8f9fa; /* Light background for headers */
+    border: 1px solid #dee2e6;
+    border-radius: .25rem;
+    text-decoration: none;
+    color: #212529;
+    font-weight: 500;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.summary-item .summary-item-header:hover {
+    background-color: #e9ecef; /* Darker hover */
+}
+
+.summary-item .summary-item-header[aria-expanded="true"] {
+    background-color: #e0e5e9;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.summary-item-level-1 > .summary-item-header {
+    background-color: #f0f4f8; /* Slightly different color for schema level */
+}
+.summary-item-level-1 > .summary-item-header:hover {
+    background-color: #dbe4ee;
+}
+
+.summary-item-level-2 {
+    margin-left: 1rem; /* Indent tables */
+    margin-top: 0.5rem;
+}
+
+.summary-item .collapse .list-group-item {
+    background-color: #fdfdff;
+}
+
+
+/* --- Final Test Suite Schedule Table Styling --- */
+
+/* This moves the scrolling behavior from the card to the table's direct container. */
+#testSuiteScheduleTableContainer .table-responsive {
+    max-height: 400px;  /* This creates the scrollable area below the header */
+    overflow: auto;     /* This enables both vertical and horizontal scrolling */
+}
+
+/* Apply a minimum width to the table to ensure horizontal scroll works correctly */
+#testSuiteScheduleTableContainer .table {
+    min-width: 1200px; 
+    table-layout: fixed;
+    width: 100%;
+}
+
+/* Set specific widths for each column for consistent alignment */
+#testSuiteScheduleTableContainer .table th:nth-child(1),
+#testSuiteScheduleTableContainer .table td:nth-child(1) { width: 15%; } /* Test Suite Name */
+
+#testSuiteScheduleTableContainer .table th:nth-child(2),
+#testSuiteScheduleTableContainer .table td:nth-child(2) { width: 30%; } /* Asset List */
+
+#testSuiteScheduleTableContainer .table th:nth-child(3),
+#testSuiteScheduleTableContainer .table td:nth-child(3) { width: 10%; } /* Schedule Type */
+
+#testSuiteScheduleTableContainer .table th:nth-child(4),
+#testSuiteScheduleTableContainer .table td:nth-child(4) { width: 15%; } /* CRON Expression */
+
+#testSuiteScheduleTableContainer .table th:nth-child(5),
+#testSuiteScheduleTableContainer .table td:nth-child(5) { width: 15%; }  /* Start Date */
+
+#testSuiteScheduleTableContainer .table th:nth-child(6),
+#testSuiteScheduleTableContainer .table td:nth-child(6) { width: 15%; }   /* End Date */
+
+/* Center all cell content vertically */
+#testSuiteScheduleTableContainer .table th,
+#testSuiteScheduleTableContainer .table td {
+    vertical-align: middle;
+    word-wrap: break-word; 
+}
+
+/* Styling for the Asset List items */
+.asset-item {
+    padding: 4px 6px;
+    font-size: 0.85rem;
+    border-radius: 4px;
+}
+
+.asset-item:not(:last-child) {
+    margin-bottom: 4px;
+}
+
+.asset-item:hover {
+    background-color: #f0f0f0;
+}
+
+/* --- Custom Scrollbar for the Table Container --- */
+#testSuiteScheduleTableContainer .table-responsive::-webkit-scrollbar {
+    width: 10px;  /* for vertical scrollbar */
+    height: 10px; /* for horizontal scrollbar */
+}
+
+#testSuiteScheduleTableContainer .table-responsive::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+#testSuiteScheduleTableContainer .table-responsive::-webkit-scrollbar-thumb {
+    background: #b0b0b0;
+    border-radius: 10px;
+    border: 2px solid #f1f1f1; /* Creates a padding effect */
+}
+
+#testSuiteScheduleTableContainer .table-responsive::-webkit-scrollbar-thumb:hover {
+    background: #888; /* Darker grey on hover */
+}
+    
+#testSuiteScheduleTableContainer .table-responsive {
+    scrollbar-width: thin;
+    scrollbar-color: #b0b0b0 #f1f1f1;
+}
+
+/* --- Sticky Table Header --- */
+#testSuiteScheduleTableContainer .table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #f8f9fa; 
+    box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.15);
+}
+
+.card.card-body.shadow-sm.testsuitestable {
+    margin-bottom: 0rem !important;
+}

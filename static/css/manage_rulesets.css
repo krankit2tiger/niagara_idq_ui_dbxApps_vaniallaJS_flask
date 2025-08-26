@@ -1,0 +1,235 @@
+/* =============================================================================
+ * Core color palette and layout dimensions for the application theme. - static/css/manage_rulesets.css
+ * Ruleset Management Page Styles 
+ * ============================================================================= */
+
+/* Card Styling */
+.ruleset-card {
+    border: none;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.08);
+    margin-bottom: 1.5rem;
+}
+
+.ruleset-card .card-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+    padding: 0.875rem 1.25rem;
+    border-radius: 0.5rem 0.5rem 0 0 !important;
+}
+
+.ruleset-card .card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--theme-primary-blue);
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+}
+
+.ruleset-card .card-title i {
+    margin-right: 0.5rem;
+    font-size: 1rem;
+}
+
+/* Table Styling */
+.ruleset-table {
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: rgba(0, 96, 152, 0.03);
+    --bs-table-hover-bg: rgba(0, 96, 152, 0.05);
+    margin-bottom: 0;
+}
+
+.ruleset-table thead th {
+    background-color: #f8f9fa;
+    color: #495057;
+    font-weight: 600;
+    text-transform: none;
+    border-bottom-width: 2px;
+    vertical-align: middle;
+}
+
+.ruleset-table tbody tr {
+    vertical-align: middle;
+}
+
+.ruleset-table .expandable-row {
+    background-color: #f8f9fa;
+}
+
+.ruleset-table .table-row:hover {
+    background-color: rgba(0, 96, 152, 0.02);
+}
+
+/* Selector Panel */
+.selector-panel .form-label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.selector-panel .select2-searchable {
+    width: 100% !important;
+}
+
+/* Action Buttons */
+.action-btn {
+    min-width: 140px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-btn i {
+    margin-right: 0.5rem;
+}
+
+.badge-rule-count {
+    background-color: rgba(0, 96, 152, 0.1);
+    color: var(--theme-primary-blue);
+    font-weight: 500;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+}
+
+/* Empty States */
+.empty-state {
+    padding: 2rem;
+    text-align: center;
+    background-color: rgba(0, 96, 152, 0.03);
+    border-radius: 0.5rem;
+    border: 1px dashed rgba(0, 96, 152, 0.1);
+}
+
+.empty-state i {
+    font-size: 1.5rem;
+    color: var(--theme-primary-blue);
+    margin-bottom: 1rem;
+}
+
+.empty-state p {
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+/* Loading States */
+.loading-state {
+    padding: 3rem;
+    text-align: center;
+}
+
+.loading-state .spinner-border {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-width: 0.25rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .ruleset-card .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .ruleset-card .card-header .input-group {
+        margin-top: 1rem;
+        width: 100%;
+    }
+    
+    .selector-panel .col-md-4 {
+        margin-bottom: 1rem;
+    }
+    
+    .selector-actions {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .selector-actions > div {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Animation for expandable rows */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.ruleset-table tr[class*="parent-"] {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Status highlight colors */
+.bg-warning-light {
+    background-color: rgba(255,193,7,0.1) !important;
+}
+.bg-danger-light {
+    background-color: rgba(220,53,69,0.1) !important;
+}
+
+/* Active rule styling */
+.clickable-rule.active {
+    border-left: 4px solid var(--theme-primary-blue);
+}
+
+/* Rule list item hover effect */
+.clickable-rule {
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+.clickable-rule:hover {
+    background-color: rgba(0,96,152,0.05) !important;
+}
+
+/* Parameter display */
+.text-muted.small {
+    font-size: 0.75rem;
+}
+
+.bg-info-subtle {
+    background-color: rgba(23, 162, 184, 0.1) !important;
+}
+.text-info-subtle {
+    color: #17a2b8 !important;
+}
+
+
+/* =============================================================================
+ * Metadata Offcanvas Panel Styles
+ * ============================================================================= */
+
+#metadataOffcanvas .offcanvas-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+}
+
+#metadataOffcanvas .offcanvas-title {
+    font-weight: 600;
+    color: var(--theme-primary-blue);
+}
+
+#metadataOffcanvas #metadataTable thead th {
+    background-color: #f8f9fa;
+    position: sticky;
+    top: 0;
+}
+
+#metadataOffcanvas #metadataTable td {
+    font-size: 0.875rem;
+}
+
+/* =============================================================================
+ * Metadata Info Box Trigger
+ * ============================================================================= */
+
+#viewMetadataBtn {
+    cursor: pointer;
+    transition: opacity 0.2s ease-in-out;
+}
+
+#viewMetadataBtn.disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+    pointer-events: none; /* Prevents clicks on the disabled element */
+}
